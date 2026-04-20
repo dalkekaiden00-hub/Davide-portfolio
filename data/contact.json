@@ -1,0 +1,9 @@
+{
+  "headline": "Let's build something intelligent together",
+  "subtext": "Open for freelance, consulting, and full-time opportunities.",
+  "email": "davide.tonietto.engineer@gmail.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/work-dump", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/david-tony0518/", "icon": "linkedin" }
+  ]
+}

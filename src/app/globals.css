@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ─── Dark theme (default) ───────────────────────── */
+:root {
+  --bg-page:       #080a14;
+  --bg-surface:    #0b0e1a;
+  --bg-elevated:   #0f1221;
+  --bg-modal:      #080c18;
+  --bg-screenshot: #04060f;
+
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-faint:     #475569;
+  --text-label:     #334155;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-dim:    rgba(255, 255, 255, 0.08);
+
+  --glass-bg:    rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover:  rgba(255, 255, 255, 0.07);
+
+  --neural-opacity:    0.55;
+  --spotlight-opacity: 1;
+
+  --accent-purple: #a855f7;
+  --accent-cyan:   #06b6d4;
+  --accent-rose:   #f43f5e;
+}
+
+/* ─── Light theme ──────────────────────────────── */
+html.light {
+  --bg-page:       #f0f4ff;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #f1f5f9;
+  --bg-modal:      #f8fafc;
+  --bg-screenshot: #e2e8f0;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --text-faint:     #94a3b8;
+  --text-label:     #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-dim:    rgba(15, 23, 42, 0.10);
+
+  --glass-bg:    rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(15, 23, 42, 0.10);
+  --glass-hover:  rgba(255, 255, 255, 0.85);
+
+  --neural-opacity:    0.12;
+  --spotlight-opacity: 0;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ─── Base ─────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans), Arial, sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99, 102, 241, 0.07) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  background-size: auto, 256px 256px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Gradient text ──────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f43f5e 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass card ──────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.glass:hover {
+  background: var(--glass-hover);
+  border-color: rgba(168, 85, 247, 0.25);
+}
+
+/* ─── Glow effects ───────────────────────────── */
+.glow-purple {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+}
+
+/* ─── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a855f7;
+  border-radius: 2px;
+}
+
+/* ─── Selection ──────────────────────────────── */
+::selection {
+  background: rgba(168, 85, 247, 0.3);
+  color: var(--text-primary);
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "exp-1",
+    "role": "Senior MLOps Engineer",
+    "company": "Acme AI",
+    "period": "2022 - Present",
+    "description": "Leading ML infrastructure and platform engineering for production AI systems.",
+    "highlights": [
+      "Designed end-to-end ML pipelines serving 10M+ predictions daily",
+      "Reduced model deployment time from days to hours",
+      "Built real-time model monitoring and alerting systems"
+    ]
+  },
+  {
+    "id": "exp-2",
+    "role": "ML Engineer",
+    "company": "DataCore Labs",
+    "period": "2020 - 2022",
+    "description": "Developed and deployed machine learning models for production use cases.",
+    "highlights": [
+      "Built NLP pipeline processing 1M+ documents monthly",
+      "Implemented A/B testing framework for ML models",
+      "Optimized inference latency by 60%"
+    ]
+  },
+  {
+    "id": "exp-3",
+    "role": "Data Scientist",
+    "company": "Nexus Analytics",
+    "period": "2018 - 2020",
+    "description": "Applied machine learning to solve business problems across multiple domains.",
+    "highlights": [
+      "Developed predictive models improving revenue by 15%",
+      "Created automated reporting dashboards",
+      "Led cross-functional data science initiatives"
+    ]
+  }
+]

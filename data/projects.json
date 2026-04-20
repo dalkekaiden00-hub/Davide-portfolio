@@ -1,0 +1,200 @@
+[
+  {
+    "id": "proj-1",
+    "illustrationId": "ml-serving",
+    "image": "/screenshots/proj-1.png",
+    "title": "Real-time ML Serving Platform",
+    "description": "Scalable serving infrastructure processing 10M+ daily predictions at sub-100ms P99 latency. Includes auto-scaling, canary deployments, and a live observability dashboard.",
+    "tags": ["Kubernetes", "FastAPI", "Redis", "PyTorch"],
+    "detail": {
+      "overview": "Built a production-grade ML serving platform from the ground up to replace a fragile Flask monolith that was buckling under load. The platform needed to serve multiple model families — vision, NLP, tabular — with strict SLAs, zero-downtime deploys, and full observability.",
+      "role": "Lead MLOps Engineer",
+      "duration": "8 months",
+      "team": "5 engineers",
+      "challenges": [
+        "Latency spikes from cold model loads — solved with prewarmed replica pools and model caching in Redis",
+        "Multi-tenant isolation without dedicated infrastructure — achieved via Kubernetes namespaces and resource quotas",
+        "Inconsistent model packaging across teams — introduced a standardised model contract with schema validation at registration",
+        "GPU utilisation below 40% during off-peak — implemented dynamic batching that brought utilisation to 78%"
+      ],
+      "workflow": [
+        "Model teams push a Docker image to our registry with a standardised entrypoint",
+        "CI pipeline runs schema validation, load tests, and shadow-mode comparison against the current champion",
+        "Canary deployment routes 5% of traffic to the new version and monitors error rate and latency",
+        "Automated promotion gates check P99 latency < 120ms and error rate < 0.05% before full rollout",
+        "Grafana dashboards and PagerDuty alerts track live traffic, drift signals, and hardware health"
+      ],
+      "results": [
+        "P99 latency reduced from 480ms to 94ms",
+        "Deployment cycle from 3 days to under 2 hours",
+        "Zero unplanned downtime incidents in 14 months post-launch",
+        "GPU utilisation improved from 38% to 78%, cutting infra cost by 35%"
+      ]
+    }
+  },
+  {
+    "id": "proj-2",
+    "illustrationId": "retraining-pipeline",
+    "image": "/screenshots/proj-2.png",
+    "title": "Automated Model Retraining Pipeline",
+    "description": "End-to-end pipeline that detects data drift, triggers retraining, runs automated evaluation gates, and promotes models via zero-downtime blue-green deployment.",
+    "tags": ["MLflow", "Kubeflow", "Airflow", "Python"],
+    "detail": {
+      "overview": "Our fraud detection models were degrading silently in production because the manual retraining process was slow, inconsistent, and dependent on one engineer noticing. I designed an autonomous pipeline that keeps models fresh with no human intervention unless a gate fails.",
+      "role": "Senior ML Engineer",
+      "duration": "5 months",
+      "team": "3 engineers",
+      "challenges": [
+        "Retraining on stale data when drift happened mid-window — introduced streaming feature snapshots with 6-hour micro-batches",
+        "Evaluation metrics looked fine in staging but degraded in production — added production shadow scoring as a mandatory gate",
+        "Pipeline failures with no clear owner — built a Slack notification layer with per-step accountability and a dead-letter queue",
+        "Training jobs competing for cluster resources — implemented priority queues with urgent vs scheduled tiers"
+      ],
+      "workflow": [
+        "Evidently monitors feature distributions hourly and publishes a PSI score per feature to Kafka",
+        "Airflow DAG triggers retraining when PSI exceeds 0.15 on two or more critical features",
+        "Kubeflow pipeline fetches fresh labelled data, retrains, and logs all artefacts to MLflow",
+        "Automated evaluation compares new model vs champion on a holdout set and a live shadow sample",
+        "Blue-green deployment switches traffic only after passing all evaluation gates; rollback is automatic if error rate rises"
+      ],
+      "results": [
+        "Model freshness improved from bi-monthly to continuous — average model age dropped from 52 days to 4 days",
+        "Fraud catch rate increased by 12% within 3 months",
+        "Retraining labour cost eliminated — saved ~160 engineer-hours per quarter",
+        "Mean time to detect model degradation reduced from days to under 90 minutes"
+      ]
+    }
+  },
+  {
+    "id": "proj-3",
+    "illustrationId": "document-ai",
+    "image": "/screenshots/proj-3.gif",
+    "title": "AI Document Processing Engine",
+    "description": "NLP system extracting structured fields from unstructured documents — contracts, invoices, reports. Achieves 95%+ field accuracy with confidence scoring on every extraction.",
+    "tags": ["Hugging Face", "LangChain", "AWS", "Docker"],
+    "detail": {
+      "overview": "A global logistics firm was processing 80,000+ documents monthly by hand — invoices, customs declarations, bills of lading. I built an NLP extraction engine that reads any document layout and outputs structured JSON, with a confidence score per field that routes low-confidence extractions to a human review queue.",
+      "role": "AI Engineer",
+      "duration": "6 months",
+      "team": "4 engineers",
+      "challenges": [
+        "Extreme layout variation across document types — solved with a layout-aware transformer (LayoutLMv3) rather than template matching",
+        "Low-resource languages in international documents — fine-tuned multilingual models on in-house labelled samples",
+        "Confidence calibration was overconfident — applied temperature scaling post-hoc to align predicted vs actual accuracy",
+        "Processing 80K documents per day within cost constraints — batched inference on spot GPU instances with SQS queue"
+      ],
+      "workflow": [
+        "Documents arrive via S3 event trigger; OCR runs with AWS Textract preserving bounding-box layout information",
+        "LayoutLMv3 model classifies document type and extracts candidate field spans",
+        "LangChain normalisation layer resolves dates, currencies, and entity names to canonical formats",
+        "Confidence scoring routes extractions above 0.92 to automated approval and below to a human review UI",
+        "Feedback from human reviewers is logged and used in monthly fine-tuning cycles to continuously improve accuracy"
+      ],
+      "results": [
+        "95.4% average field extraction accuracy across 14 document types",
+        "Manual processing time cut from 12 minutes to 18 seconds per document",
+        "Human review queue handles only 8% of volume, down from 100%",
+        "Estimated annual saving of $1.2M in manual processing labour"
+      ]
+    }
+  },
+  {
+    "id": "proj-4",
+    "illustrationId": "rag-system",
+    "image": "/screenshots/proj-4.png",
+    "title": "Enterprise RAG System",
+    "description": "Retrieval-Augmented Generation platform over 500K+ internal documents with semantic search, source citation tracking, and guardrails that cut hallucination rate by 80%.",
+    "tags": ["LLM", "FAISS", "FastAPI", "OpenAI"],
+    "detail": {
+      "overview": "A professional services firm needed staff to query five years of internal knowledge — project reports, legal docs, compliance manuals — without sharing sensitive data with public LLM APIs. I built a private RAG system deployed on-prem that answers questions with cited sources and strict privacy boundaries.",
+      "role": "AI Engineer",
+      "duration": "4 months",
+      "team": "3 engineers",
+      "challenges": [
+        "LLM hallucinating facts not in retrieved context — added a faithfulness checker that scores each answer against its source chunks",
+        "Semantic search missing exact-match queries like product codes — implemented hybrid BM25 + dense retrieval with reciprocal rank fusion",
+        "Latency too high for conversational use (4–8s) — introduced streaming responses and async chunk retrieval, bringing perceived latency under 1.5s",
+        "Access control — different staff roles see different document subsets — solved with per-user FAISS index shards filtered at query time"
+      ],
+      "workflow": [
+        "Documents are chunked, embedded with text-embedding-3-large, and indexed in FAISS with metadata tags",
+        "User query is expanded with HyDE (hypothetical document embedding) to improve retrieval recall",
+        "Top-k chunks are retrieved using hybrid dense + sparse search and re-ranked with a cross-encoder",
+        "Retrieved context and query are passed to GPT-4o with a strict system prompt enforcing citation format",
+        "Faithfulness guardrail checks each claim in the response against source chunks; low-score answers trigger a disclaimer"
+      ],
+      "results": [
+        "Hallucination rate reduced by 80% compared to naive RAG baseline",
+        "Answer relevance score (human eval) of 4.3/5 across 500 test queries",
+        "Knowledge retrieval time for staff cut from hours to under 10 seconds",
+        "Zero data-privacy incidents — all inference runs on-prem with no external API calls for sensitive documents"
+      ]
+    }
+  },
+  {
+    "id": "proj-5",
+    "illustrationId": "computer-vision",
+    "image": "/screenshots/proj-5.avif",
+    "title": "Real-time Computer Vision Pipeline",
+    "description": "Industrial quality-control system running YOLOv8 object detection on live camera feeds at 30fps. Catches defects in real time with under 2% false positive rate.",
+    "tags": ["YOLOv8", "OpenCV", "ONNX", "CUDA"],
+    "detail": {
+      "overview": "A manufacturing client was catching only 71% of surface defects on their production line, with manual inspectors as the last line of defence. I built a computer vision system that inspects every unit at line speed, classifies defect type, and triggers an automated reject mechanism — all in under 33ms per frame.",
+      "role": "ML Engineer",
+      "duration": "7 months",
+      "team": "4 engineers",
+      "challenges": [
+        "Insufficient labelled defect data — partnered with QC team to label 4,200 images; augmented to 28,000 with domain-specific transforms",
+        "Inference latency too high at 120ms — exported YOLOv8 to ONNX, applied INT8 quantisation, achieving 28ms on an RTX 4000",
+        "High false positive rate (11%) causing unnecessary rejects — added a two-stage classifier: YOLO for detection, ResNet50 for confirmation",
+        "Camera vibration causing blur artefacts — implemented adaptive sharpening and motion-aware frame selection"
+      ],
+      "workflow": [
+        "Three GigE cameras capture 1080p frames at 30fps and stream to an edge inference server via GigE Vision protocol",
+        "OpenCV preprocessing pipeline applies lens correction, adaptive sharpening, and normalisation",
+        "YOLOv8 nano model (ONNX, INT8) runs detection; any detection above 0.55 confidence triggers the confirmation stage",
+        "ResNet50 classifier confirms or rejects the defect with a second opinion; confirmed defects trigger the reject actuator via PLC signal",
+        "All detections are logged to a time-series database; Grafana shows live defect rate, type distribution, and model confidence trends"
+      ],
+      "results": [
+        "Defect catch rate improved from 71% to 98.3%",
+        "False positive rate reduced from 11% to 1.8%",
+        "Inference latency: 28ms per frame, well within the 33ms line-speed budget",
+        "Estimated saving of $640K/year in scrapped finished goods reaching customers"
+      ]
+    }
+  },
+  {
+    "id": "proj-6",
+    "illustrationId": "drift-monitor",
+    "image": "/screenshots/proj-6.gif",
+    "title": "ML Model Drift Monitor",
+    "description": "Production monitoring system that tracks feature drift, prediction drift, and concept drift in real time — alerting on-call teams before model accuracy visibly degrades.",
+    "tags": ["Evidently", "Grafana", "Kafka", "Prometheus"],
+    "detail": {
+      "overview": "Eight production ML models across three business units were being monitored by nothing but manual spot-checks. I built a unified monitoring platform that watches every model continuously, distinguishes between data drift and concept drift, and pages the right team before the problem reaches users.",
+      "role": "MLOps Engineer",
+      "duration": "4 months",
+      "team": "2 engineers",
+      "challenges": [
+        "Each team had a different model format and feature schema — built a unified adapter layer that normalises inputs to a common monitoring contract",
+        "Alert fatigue from too many false drift signals — tuned PSI and KS-test thresholds per feature based on historical volatility, reducing noise by 70%",
+        "Concept drift is hard to detect without ground-truth labels — implemented proxy metrics (prediction distribution shifts, downstream KPIs) as early warning signals",
+        "High cardinality features creating storage explosion — applied reservoir sampling for continuous features and top-K sketch for categoricals"
+      ],
+      "workflow": [
+        "Model prediction logs and input features stream into Kafka topics in real time",
+        "Evidently runs statistical tests (PSI, KS, chi-squared) on rolling 1-hour and 24-hour windows against a stored reference dataset",
+        "Results publish to Prometheus; Grafana dashboards show drift scores per feature per model in real time",
+        "Alertmanager fires PagerDuty pages when drift score exceeds team-tuned thresholds for more than two consecutive windows",
+        "Monthly automated reports summarise drift trends and flag features most likely to cause degradation in the next 30 days"
+      ],
+      "results": [
+        "Mean time to detect model degradation reduced from 4.5 days to 80 minutes",
+        "Three major incidents prevented before reaching users in the first 6 months",
+        "Alert noise reduced by 70% through per-feature threshold tuning",
+        "Monitoring coverage grew from 0 to 8 production models with no additional headcount"
+      ]
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  { "name": "Python", "category": "languages" },
+  { "name": "TypeScript", "category": "languages" },
+  { "name": "Go", "category": "languages" },
+
+  { "name": "PyTorch", "category": "ai" },
+  { "name": "TensorFlow", "category": "ai" },
+  { "name": "LangChain", "category": "ai" },
+  { "name": "Hugging Face", "category": "ai" },
+  { "name": "Computer Vision", "category": "ai" },
+  { "name": "NLP", "category": "ai" },
+
+  { "name": "Kubernetes", "category": "mlops" },
+  { "name": "Docker", "category": "mlops" },
+  { "name": "MLflow", "category": "mlops" },
+  { "name": "Kubeflow", "category": "mlops" },
+  { "name": "CI/CD Pipelines", "category": "mlops" },
+  { "name": "Model Monitoring", "category": "mlops" },
+
+  { "name": "AWS", "category": "cloud" },
+  { "name": "GCP", "category": "cloud" },
+  { "name": "Azure", "category": "cloud" },
+
+  { "name": "Git", "category": "tools" },
+  { "name": "Terraform", "category": "tools" },
+  { "name": "PostgreSQL", "category": "tools" },
+  { "name": "Redis", "category": "tools" }
+]
