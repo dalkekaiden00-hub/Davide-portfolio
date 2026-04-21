@@ -7,10 +7,10 @@ type Theme = "dark" | "light";
 const ThemeContext = createContext<{
   theme: Theme;
   toggle: () => void;
-}>({ theme: "dark", toggle: () => {} });
+}>({ theme: "light", toggle: () => {} });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   // On mount, read saved preference
   useEffect(() => {
@@ -23,15 +23,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Apply class to <html> whenever theme changes
   useEffect(() => {
     const html = document.documentElement;
-    if (theme === "light") {
-      html.classList.add("light");
+    if (theme === "dark") {
+      html.classList.add("dark");
     } else {
-      html.classList.remove("light");
+      html.classList.remove("dark");
     }
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  const toggle = () => setTheme((t) => (t === "light" ? "dark" : "light"));
 
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>

@@ -1,36 +1,7 @@
 @import "tailwindcss";
 
-/* ─── Dark theme (default) ───────────────────────── */
+/* ─── Light theme (default) ──────────────────────── */
 :root {
-  --bg-page:       #080a14;
-  --bg-surface:    #0b0e1a;
-  --bg-elevated:   #0f1221;
-  --bg-modal:      #080c18;
-  --bg-screenshot: #04060f;
-
-  --text-primary:   #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted:     #64748b;
-  --text-faint:     #475569;
-  --text-label:     #334155;
-
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-dim:    rgba(255, 255, 255, 0.08);
-
-  --glass-bg:    rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-hover:  rgba(255, 255, 255, 0.07);
-
-  --neural-opacity:    0.55;
-  --spotlight-opacity: 1;
-
-  --accent-purple: #a855f7;
-  --accent-cyan:   #06b6d4;
-  --accent-rose:   #f43f5e;
-}
-
-/* ─── Light theme ──────────────────────────────── */
-html.light {
   --bg-page:       #f0f4ff;
   --bg-surface:    #ffffff;
   --bg-elevated:   #f1f5f9;
@@ -52,6 +23,35 @@ html.light {
 
   --neural-opacity:    0.12;
   --spotlight-opacity: 0;
+
+  --accent-purple: #a855f7;
+  --accent-cyan:   #06b6d4;
+  --accent-rose:   #f43f5e;
+}
+
+/* ─── Dark theme ─────────────────────────────────── */
+html.dark {
+  --bg-page:       #080a14;
+  --bg-surface:    #0b0e1a;
+  --bg-elevated:   #0f1221;
+  --bg-modal:      #080c18;
+  --bg-screenshot: #04060f;
+
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-faint:     #475569;
+  --text-label:     #334155;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-dim:    rgba(255, 255, 255, 0.08);
+
+  --glass-bg:    rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover:  rgba(255, 255, 255, 0.07);
+
+  --neural-opacity:    0.55;
+  --spotlight-opacity: 1;
 }
 
 @theme inline {
